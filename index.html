@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Database Admin System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #004080;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    #logoutBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #90EE90;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      display: none;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #0066cc;
+    }
+
+    nav a {
+      padding: 14px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #004080;
+    }
+
+    .container {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .login-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #004080;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Standard Secondary School Database System</h1>
+    <p>Manage students, staff, fees, exams, and more from a single dashboard.</p>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+  </header>
+
+  <nav>
+    <a href="https://dtechprofessionals8.wixsite.com/database/students" class="protected">Students</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/staff" class="protected">Staff</a>
+    <a href="https://dtechprofessionals.wixsite.com/dtech/attendance" class="protected">Attendance</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/results" class="protected">Results</a>
+    <a href="https://https://dtechprofessionals8.wixsite.com/database/fees" class="protected">Fees</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/library" class="protected">Library</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/transport" class="protected">Transport</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/class-management" class="protected">Management</a>
+    <a href="#">Result Printing</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/hostel-management" class="protected">Hostel</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/parent-protal">Parent Portal</a>
+    <a href="https://dtechprofessionals8.wixsite.com/database/settings" class="protected">Settings</a>
+  </nav>
+
+  <div class="container">
+    <h2>Welcome to the School Database Admin Portal</h2>
+    <p>Click a section above to get started managing your school's records.</p>
+
+    <div class="card-grid">
+      <div class="card"><h3>📚 Students</h3><p>Register, manage, and promote students.</p></div>
+      <div class="card"><h3>👩‍🏫 Staff</h3><p>Manage teachers and non-academic staff records.</p></div>
+      <div class="card"><h3>📝 Results</h3><p>Enter, compute, and publish student results.</p></div>
+      <div class="card"><h3>💳 Fees</h3><p>Track fee payments and generate invoices.</p></div>
+      <div class="card"><h3>📅 Attendance</h3><p>Monitor student and staff attendance daily.</p></div>
+      <div class="card"><h3>📖 Library</h3><p>Manage books and lending records.</p></div>
+    </div>
+
+    <a href="#" class="login-btn" onclick="login()">🔐 Admin Login</a>
+  </div>
+
+  <footer>
+    &copy; 2025 Standard Secondary School. All rights reserved.
+  </footer>
+
+  <script>
+    const protectedLinks = document.querySelectorAll('.protected');
+    const loginBtn = document.querySelector('.login-btn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function checkLogin() {
+      if (localStorage.getItem('adminAuth') === 'true') {
+        protectedLinks.forEach(link => link.style.pointerEvents = 'auto');
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+      } else {
+        protectedLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('🔒 Please login as admin to access this section.');
+          });
+        });
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    function login() {
+      const password = prompt('Enter Admin Password:');
+      if (password === 'admin123' || password === 'super456') {
+        localStorage.setItem('adminAuth', 'true');
+        alert('✅ Login successful!');
+        location.reload();
+      } else {
+        alert('❌ Incorrect password. Access denied.');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('adminAuth');
+      alert('👋 You have been logged out.');
+      location.reload();
+    }
+
+    checkLogin();
+  </script>
+</body>
+</html>
